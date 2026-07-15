@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seleccionar nivel</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Mono:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: #080808;
+      --panel-2: #151515;
+      --line: #2a2a2a;
+      --white: #f5f5f5;
+      --gray: #9fa7b0;
+      --green: #c8ff00;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--white);
+      font-family: "Roboto Mono", monospace;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 68% 22%, rgba(200,255,0,0.13), transparent 28%),
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: auto, 90px 90px, 90px 90px;
+      pointer-events: none;
+      opacity: 0.95;
+      z-index: -1;
+    }
+
+    .navbar {
+      height: 82px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 9vw;
+      background: rgba(5, 5, 5, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-family: "Anton", sans-serif;
+      font-size: 26px;
+      color: var(--white);
+      text-decoration: none;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .logo span { color: var(--green); }
+
+    .nav-links {
+      display: flex;
+      gap: 46px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    .btn {
+      background: var(--green);
+      color: #000;
+      padding: 18px 32px;
+      font-family: "Roboto Mono", monospace;
+      font-weight: 900;
+      font-size: 13px;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 110px 9vw 65px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 70px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: "Anton", sans-serif;
+      font-size: clamp(62px, 7vw, 124px);
+      line-height: 0.88;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+      display: block;
+    }
+
+    .hero p {
+      color: var(--gray);
+      font-size: 15px;
+      line-height: 1.75;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      max-width: 580px;
+    }
+
+    .level-zone { padding: 75px 9vw 130px; }
+
+    .selector-shell {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      border: 1px solid var(--line);
+      background: rgba(8,8,8,0.92);
+      min-height: 560px;
+      overflow: hidden;
+    }
+
+    .control-panel {
+      padding: 52px 46px;
+      border-right: 1px solid var(--line);
+      position: relative;
+    }
+
+    .control-panel h2 {
+      font-family: "Anton", sans-serif;
+      font-size: 48px;
+      line-height: 0.95;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .control-panel h2 span { color: var(--green); }
+
+    .control-panel p {
+      color: var(--gray);
+      font-size: 14px;
+      line-height: 1.65;
+      margin-bottom: 34px;
+    }
+
+    .select-wrap {
+      position: relative;
+      margin-bottom: 26px;
+    }
+
+    .select-wrap::after {
+      content: "↓";
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #000;
+      font-weight: 900;
+      pointer-events: none;
+    }
+
+    select {
+      width: 100%;
+      height: 62px;
+      background: var(--green);
+      color: #000;
+      border: none;
+      outline: none;
+      padding: 0 52px 0 20px;
+      font-family: "Roboto Mono", monospace;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    .continue-btn {
+      width: 100%;
+      height: 58px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--white);
+      font-family: "Roboto Mono", monospace;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.25s ease;
+    }
+
+    .continue-btn:hover {
+      border-color: var(--green);
+      color: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .mini-hint {
+      position: absolute;
+      left: 46px;
+      bottom: 46px;
+      color: var(--gray);
+      font-size: 11px;
+      line-height: 1.65;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      max-width: 380px;
+    }
+
+    .visual-panel {
+      position: relative;
+      padding: 52px;
+      overflow: hidden;
+    }
+
+    .orbit {
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      right: -110px;
+      top: -105px;
+      border: 1px solid rgba(200,255,0,0.22);
+      border-radius: 50%;
+      animation: rotateOrbit 18s linear infinite;
+    }
+
+    .orbit::before,
+    .orbit::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 28px rgba(200,255,0,0.8);
+    }
+
+    .orbit::before { top: 70px; left: 30px; }
+    .orbit::after { right: 28px; bottom: 72px; }
+
+    @keyframes rotateOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .level-card {
+      position: absolute;
+      inset: 52px;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(21,21,21,0.95), rgba(5,5,5,0.96));
+      padding: 52px;
+      opacity: 0;
+      transform: translateX(32px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .level-card.active {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .level-number {
+      font-family: "Anton", sans-serif;
+      color: var(--green);
+      font-size: 88px;
+      line-height: 1;
+      margin-bottom: 32px;
+    }
+
+    .level-card h3 {
+      font-family: "Anton", sans-serif;
+      font-size: clamp(48px, 5vw, 82px);
+      line-height: 0.9;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      letter-spacing: -1px;
+    }
+
+    .level-card h3 span { color: var(--green); }
+
+    .level-card p {
+      color: var(--gray);
+      font-size: 15px;
+      line-height: 1.7;
+      max-width: 650px;
+      margin-bottom: 34px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      padding: 11px 14px;
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .progress {
+      width: 100%;
+      height: 8px;
+      background: #111;
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      background: var(--green);
+      width: var(--progress);
+      box-shadow: 0 0 20px rgba(200,255,0,0.75);
+      transition: width 0.35s ease;
+    }
+
+    .level-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line);
+      border-top: none;
+      background: var(--panel);
+    }
+
+    .tab-btn {
+      min-height: 86px;
+      border: none;
+      border-right: 1px solid var(--line);
+      background: transparent;
+      color: var(--white);
+      font-family: "Roboto Mono", monospace;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .tab-btn:last-child { border-right: none; }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--green);
+      color: #000;
+    }
+
+    @media (max-width: 1000px) {
+      .hero,
+      .selector-shell { grid-template-columns: 1fr; }
+
+      .control-panel {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .mini-hint {
+        position: static;
+        margin-top: 28px;
+      }
+
+      .visual-panel { min-height: 560px; }
+    }
+
+    @media (max-width: 700px) {
+      .navbar { padding: 0 24px; }
+      .nav-links { display: none; }
+
+      .btn {
+        padding: 15px 18px;
+        font-size: 11px;
+      }
+
+      .hero { padding: 80px 24px 48px; }
+      .level-zone { padding: 50px 24px 90px; }
+
+      .control-panel,
+      .visual-panel,
+      .level-card { padding: 32px; }
+
+      .level-card { inset: 32px; }
+
+      .level-tabs { grid-template-columns: 1fr; }
+
+      .tab-btn {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .tab-btn:last-child { border-bottom: none; }
+    }
+
+    body.checking-access main,
+    body.checking-access header {
+      display: none;
+    }
+
+    .access-loader {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #050505;
+      color: #c8ff00;
+      font-family: "Roboto Mono", monospace;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    body:not(.checking-access) .access-loader {
+      display: none;
+    }
+
+
+    .level-message {
+      margin-top: 20px;
+      padding: 14px;
+      border: 1px solid rgba(200,255,0,0.35);
+      color: var(--green);
+      background: rgba(5,5,5,0.7);
+      font-size: 11px;
+      line-height: 1.55;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: none;
+    }
+
+    .level-message.show {
+      display: block;
+    }
+
+    .level-message.error {
+      color: #ff4d4d;
+      border-color: rgba(255,77,77,0.55);
+    }
+
+  </style>
+</head>
+
+<body class="checking-access">
+
+  <div class="access-loader">Verificando acceso...</div>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">MARIAN<span>•</span>TRAINING</a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html#metodo">Método</a></li>
+        <li><a href="index.html#planes">Planes</a></li>
+        <li><a href="index.html#coach">Coach</a></li>
+      </ul>
+    </nav>
+
+    <a href="cuenta.html" class="btn">Volver</a>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Filtro inicial · Personalización</div>
+        <h1>
+          Define tu
+          <span>nivel real</span>
+        </h1>
+      </div>
+
+      <div>
+        <p>
+          Seleccioná tu experiencia para adaptar la progresión, el volumen y
+          la complejidad técnica de la rutina.
+        </p>
+      </div>
+    </section>
+
+    <section class="level-zone">
+      <div class="selector-shell">
+
+        <aside class="control-panel">
+          <h2>
+            Elegí
+            <span>nivel</span>
+          </h2>
+
+          <p>
+            Podés usar el desplegable o tocar las tarjetas inferiores.
+            La selección cambia con movimiento y actualiza el acceso a la rutina.
+          </p>
+
+          <div class="select-wrap">
+            <select id="levelSelect" aria-label="Seleccionar nivel">
+              <option value="basico">Básico / Inicial</option>
+              <option value="moderado">Moderado</option>
+              <option value="avanzado">Experto / Avanzado</option>
+            </select>
+          </div>
+
+          <a id="continueBtn" href="#" class="continue-btn">
+            Guardar básico →
+          </a>
+
+          <div id="levelMessage" class="level-message">
+            Seleccioná un nivel y guardalo en tu cuenta.
+          </div>
+
+          <div class="mini-hint">
+            Recomendación: elegí el nivel que puedas sostener con técnica limpia, no el que suena más intenso.
+          </div>
+        </aside>
+
+        <section class="visual-panel">
+          <div class="orbit"></div>
+
+          <article class="level-card active" data-level="basico">
+            <div class="level-number">01</div>
+            <h3>Básico / <span>Inicial</span></h3>
+            <p>
+              Ideal si estás empezando, volvés después de una pausa o querés construir una base sólida.
+              Prioriza técnica, control y progresión simple.
+            </p>
+
+            <div class="chips">
+              <span class="chip">Técnica base</span>
+              <span class="chip">Volumen bajo</span>
+              <span class="chip">Progresión guiada</span>
+            </div>
+
+            <div class="progress"><span style="--progress: 33%;"></span></div>
+          </article>
+
+          <article class="level-card" data-level="moderado">
+            <div class="level-number">02</div>
+            <h3>Nivel <span>Moderado</span></h3>
+            <p>
+              Para quien ya entrena con constancia y conoce los movimientos principales.
+              Aumenta volumen, intensidad y precisión en descansos.
+            </p>
+
+            <div class="chips">
+              <span class="chip">Carga progresiva</span>
+              <span class="chip">Volumen medio</span>
+              <span class="chip">Control de RIR</span>
+            </div>
+
+            <div class="progress"><span style="--progress: 66%;"></span></div>
+          </article>
+
+          <article class="level-card" data-level="avanzado">
+            <div class="level-number">03</div>
+            <h3>Experto / <span>Avanzado</span></h3>
+            <p>
+              Para atletas con técnica consistente y tolerancia a más intensidad.
+              Incluye mayor densidad, variantes complejas y ajustes finos.
+            </p>
+
+            <div class="chips">
+              <span class="chip">Alta intensidad</span>
+              <span class="chip">Volumen alto</span>
+              <span class="chip">Periodización</span>
+            </div>
+
+            <div class="progress"><span style="--progress: 100%;"></span></div>
+          </article>
+        </section>
+
+      </div>
+
+      <div class="level-tabs">
+        <button class="tab-btn active" data-level="basico">01. Básico</button>
+        <button class="tab-btn" data-level="moderado">02. Moderado</button>
+        <button class="tab-btn" data-level="avanzado">03. Avanzado</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const select = document.getElementById("levelSelect");
+    const cards = document.querySelectorAll(".level-card");
+    const tabs = document.querySelectorAll(".tab-btn");
+    const continueBtn = document.getElementById("continueBtn");
+    const levelMessage = document.getElementById("levelMessage");
+
+    const labels = {
+      basico: "Guardar básico →",
+      moderado: "Guardar moderado →",
+      avanzado: "Guardar avanzado →"
+    };
+
+    function setLevel(level) {
+      cards.forEach(card => {
+        card.classList.toggle("active", card.dataset.level === level);
+      });
+
+      tabs.forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.level === level);
+      });
+
+      select.value = level;
+      continueBtn.textContent = labels[level];
+    }
+
+    function showLevelMessage(text, isError = false) {
+      levelMessage.textContent = text;
+      levelMessage.classList.add("show");
+      levelMessage.classList.toggle("error", isError);
+    }
+
+    select.addEventListener("change", () => setLevel(select.value));
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => setLevel(tab.dataset.level));
+    });
+  </script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL = "https://rdrqxgedxxyuresgzhwg.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_v-cw9VxJd1za8bBabHRyFQ_ZmUGSF5r";
+
+    const supabaseClient = supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    let currentUserId = null;
+
+    async function checkAccess() {
+      const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+
+      if (sessionError || !sessionData.session) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      currentUserId = sessionData.session.user.id;
+
+      const { data: profile, error: profileError } = await supabaseClient
+        .from("profiles")
+        .select("nivel")
+        .eq("id", currentUserId)
+        .single();
+
+      if (profileError || !profile) {
+        window.location.href = "registro.html";
+        return;
+      }
+
+      if (profile.nivel) {
+        setLevel(profile.nivel);
+      }
+
+      document.body.classList.remove("checking-access");
+    }
+
+    async function guardarNivel(event) {
+      event.preventDefault();
+
+      if (!currentUserId) {
+        showLevelMessage("No hay sesión activa. Volvé a iniciar sesión.", true);
+        return;
+      }
+
+      const level = select.value;
+
+      showLevelMessage("Guardando nivel en Supabase...");
+
+      const { error } = await supabaseClient
+        .from("profiles")
+        .update({
+          nivel: level
+        })
+        .eq("id", currentUserId);
+
+      if (error) {
+        showLevelMessage("Error guardando nivel: " + error.message, true);
+        return;
+      }
+
+      showLevelMessage("Nivel guardado correctamente. Redirigiendo a Mi cuenta...");
+
+      setTimeout(() => {
+        window.location.href = "cuenta.html";
+      }, 1000);
+    }
+
+    continueBtn.addEventListener("click", guardarNivel);
+
+    checkAccess();
+  </script>
+
+</body>
+</html>

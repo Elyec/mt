@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seleccionar semana</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Mono:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: #080808;
+      --panel-2: #151515;
+      --line: #2a2a2a;
+      --white: #f5f5f5;
+      --gray: #9fa7b0;
+      --green: #c8ff00;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: "Roboto Mono", monospace;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 90px 90px;
+      pointer-events: none;
+      opacity: 0.35;
+      z-index: -1;
+    }
+
+    body.checking-access main,
+    body.checking-access header {
+      display: none;
+    }
+
+    .access-loader {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #050505;
+      color: #c8ff00;
+      font-family: "Roboto Mono", monospace;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    body:not(.checking-access) .access-loader {
+      display: none;
+    }
+
+    .navbar {
+      height: 82px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 9vw;
+      background: rgba(5, 5, 5, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-family: "Anton", sans-serif;
+      font-size: 26px;
+      color: var(--white);
+      text-decoration: none;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .logo span {
+      color: var(--green);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 46px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    .btn {
+      background: var(--green);
+      color: #000;
+      padding: 18px 32px;
+      font-family: "Roboto Mono", monospace;
+      font-weight: 900;
+      font-size: 13px;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 110px 9vw 70px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: end;
+      gap: 60px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: "Anton", sans-serif;
+      font-size: clamp(64px, 7vw, 124px);
+      line-height: 0.88;
+      text-transform: uppercase;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+      display: block;
+    }
+
+    .hero p {
+      color: var(--gray);
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 560px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .weeks {
+      padding: 80px 9vw 130px;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .week-card {
+      min-height: 310px;
+      padding: 42px 34px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      color: var(--white);
+      text-decoration: none;
+      position: relative;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .week-card:nth-child(4n) {
+      border-right: none;
+    }
+
+    .week-card:hover {
+      background: var(--panel-2);
+      transform: translateY(-2px);
+    }
+
+    .week-card.active {
+      background: var(--panel-2);
+    }
+
+    .week-number {
+      font-family: "Anton", sans-serif;
+      color: var(--green);
+      font-size: 72px;
+      line-height: 1;
+      margin-bottom: 30px;
+    }
+
+    .week-card h2 {
+      font-family: "Anton", sans-serif;
+      font-size: 34px;
+      line-height: 1;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .week-card p {
+      color: var(--gray);
+      font-size: 13px;
+      line-height: 1.55;
+      margin-bottom: 28px;
+    }
+
+    .week-status {
+      position: absolute;
+      left: 34px;
+      bottom: 34px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 1100px) {
+      .week-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .week-card:nth-child(4n) {
+        border-right: 1px solid var(--line);
+      }
+
+      .week-card:nth-child(2n) {
+        border-right: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .navbar {
+        padding: 0 24px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .btn {
+        padding: 15px 18px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 80px 24px 50px;
+        grid-template-columns: 1fr;
+      }
+
+      .weeks {
+        padding: 55px 24px 90px;
+      }
+
+      .week-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .week-card {
+        border-right: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="checking-access">
+
+  <div class="access-loader">Verificando acceso...</div>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">MARIAN<span>•</span>TRAINING</a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html#metodo">Método</a></li>
+        <li><a href="index.html#planes">Planes</a></li>
+        <li><a href="index.html#coach">Coach</a></li>
+      </ul>
+    </nav>
+
+    <a href="cuenta.html" class="btn">Volver</a>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">02. Core · Fuerza 3 días</div>
+        <h1>
+          Selecciona
+          <span>tu semana</span>
+        </h1>
+      </div>
+
+      <div>
+        <p>
+          Elegí la semana de entrenamiento para abrir la rutina correspondiente.
+        </p>
+      </div>
+    </section>
+
+    <section class="weeks">
+      <div class="week-grid">
+
+        <a href="rutina-fuerza-3-local-protegida.html" class="week-card active">
+          <div class="week-number">01</div>
+          <h2>Semana 01</h2>
+          <p>
+            Push / Pull / Legs. Base técnica, control de cargas y progresión inicial.
+          </p>
+          <div class="week-status">Abrir rutina →</div>
+        </a>
+
+        <a href="rutina-fuerza-3-semana-2.html" class="week-card">
+          <div class="week-number">02</div>
+          <h2>Semana 02</h2>
+          <p>
+            Segunda progresión del bloque. Podés conectar esta tarjeta cuando tengas el archivo.
+          </p>
+          <div class="week-status">Disponible pronto →</div>
+        </a>
+
+        <a href="rutina-fuerza-3-semana-3.html" class="week-card">
+          <div class="week-number">03</div>
+          <h2>Semana 03</h2>
+          <p>
+            Aumento de volumen e intensidad según respuesta del atleta.
+          </p>
+          <div class="week-status">Disponible pronto →</div>
+        </a>
+
+        <a href="rutina-fuerza-3-semana-4.html" class="week-card">
+          <div class="week-number">04</div>
+          <h2>Semana 04</h2>
+          <p>
+            Cierre del mesociclo y ajuste final antes del siguiente bloque.
+          </p>
+          <div class="week-status">Disponible pronto →</div>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL = "https://rdrqxgedxxyuresgzhwg.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_v-cw9VxJd1za8bBabHRyFQ_ZmUGSF5r";
+
+    const supabaseClient = supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    async function checkAccess() {
+      const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+
+      if (sessionError || !sessionData.session) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      const userId = sessionData.session.user.id;
+
+      const { data: profile, error: profileError } = await supabaseClient
+        .from("profiles")
+        .select("pago_activo, fecha_vencimiento")
+        .eq("id", userId)
+        .single();
+
+      if (profileError || !profile) {
+        window.location.href = "pago.html";
+        return;
+      }
+
+      const ahora = new Date();
+      const vencimiento = profile.fecha_vencimiento
+        ? new Date(profile.fecha_vencimiento)
+        : null;
+
+      if (!profile.pago_activo || !vencimiento || vencimiento < ahora) {
+        window.location.href = "pago.html";
+        return;
+      }
+
+      document.body.classList.remove("checking-access");
+    }
+
+    checkAccess();
+  </script>
+
+</body>
+</html>

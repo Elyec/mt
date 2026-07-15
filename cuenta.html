@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi cuenta · Marian Training</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Mono:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: #080808;
+      --panel-2: #151515;
+      --line: #2a2a2a;
+      --white: #f5f5f5;
+      --gray: #9fa7b0;
+      --green: #c8ff00;
+      --red: #ff4d4d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--white);
+      font-family: "Roboto Mono", monospace;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 72% 18%, rgba(200,255,0,0.13), transparent 30%),
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: auto, 90px 90px, 90px 90px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    body.checking-access main,
+    body.checking-access header {
+      display: none;
+    }
+
+    .access-loader {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-align: center;
+      padding: 24px;
+    }
+
+    body:not(.checking-access) .access-loader {
+      display: none;
+    }
+
+    .navbar {
+      height: 82px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 9vw;
+      background: rgba(5, 5, 5, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .logo {
+      font-family: "Anton", sans-serif;
+      font-size: 26px;
+      color: var(--white);
+      text-decoration: none;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .logo span { color: var(--green); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn {
+      border: none;
+      background: var(--green);
+      color: #000;
+      padding: 17px 26px;
+      font-family: "Roboto Mono", monospace;
+      font-weight: 900;
+      font-size: 12px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      letter-spacing: 1px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    .btn.secondary:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .hero {
+      min-height: calc(100vh - 82px);
+      padding: 90px 9vw 120px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-family: "Anton", sans-serif;
+      font-size: clamp(66px, 7vw, 128px);
+      line-height: 0.88;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--green);
+    }
+
+    .hero p {
+      color: var(--gray);
+      max-width: 650px;
+      font-size: 15px;
+      line-height: 1.75;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 34px;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 18px;
+      max-width: 620px;
+    }
+
+    .action-card {
+      border: 1px solid var(--line);
+      background: rgba(8,8,8,0.92);
+      color: var(--white);
+      text-decoration: none;
+      padding: 28px;
+      min-height: 170px;
+      transition: 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .action-card:hover {
+      border-color: var(--green);
+      transform: translateY(-3px);
+      background: var(--panel-2);
+    }
+
+    .action-card strong {
+      display: block;
+      font-family: "Anton", sans-serif;
+      font-size: 38px;
+      line-height: 0.95;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .action-card strong span { color: var(--green); }
+
+    .action-card small {
+      color: var(--gray);
+      font-size: 11px;
+      line-height: 1.55;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .status-card {
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(21,21,21,0.96), rgba(8,8,8,0.96));
+      padding: 44px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .status-card::before {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      right: -160px;
+      top: -160px;
+      border-radius: 50%;
+      border: 1px solid rgba(200,255,0,0.25);
+      box-shadow: 0 0 80px rgba(200,255,0,0.08);
+      animation: spin 18s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .status-card h2 {
+      position: relative;
+      font-family: "Anton", sans-serif;
+      font-size: 54px;
+      line-height: 0.95;
+      text-transform: uppercase;
+      margin-bottom: 26px;
+    }
+
+    .status-card h2 span { color: var(--green); }
+
+    .status-list {
+      position: relative;
+      display: grid;
+      gap: 16px;
+    }
+
+    .status-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 16px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .status-item label {
+      color: var(--gray);
+      font-weight: 900;
+    }
+
+    .status-item span {
+      color: var(--white);
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .plan-ok { color: var(--green) !important; font-weight: 900; }
+    .plan-bad { color: var(--red) !important; font-weight: 900; }
+
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.62);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 80;
+    }
+
+    .drawer-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .profile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(430px, 92vw);
+      height: 100vh;
+      border-left: 1px solid var(--line);
+      background: #070707;
+      transform: translateX(100%);
+      transition: 0.28s ease;
+      z-index: 90;
+      padding: 34px;
+      overflow-y: auto;
+    }
+
+    .profile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 26px;
+      margin-bottom: 28px;
+    }
+
+    .drawer-head h3 {
+      font-family: "Anton", sans-serif;
+      font-size: 46px;
+      line-height: 0.92;
+      text-transform: uppercase;
+    }
+
+    .drawer-head h3 span {
+      color: var(--green);
+      display: block;
+    }
+
+    .close-btn {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--white);
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    .profile-row {
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+    }
+
+    .profile-row label {
+      display: block;
+      color: var(--gray);
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .profile-row div {
+      color: var(--white);
+      font-size: 13px;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .drawer-actions {
+      display: grid;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 950px) {
+      .navbar { padding: 0 24px; }
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 60px 24px 90px;
+      }
+      .quick-actions { grid-template-columns: 1fr; }
+      .btn {
+        padding: 15px 16px;
+        font-size: 11px;
+      }
+      .status-card { padding: 32px; }
+    }
+
+    .train-cta {
+      width: 100%;
+      border: 1px solid rgba(200,255,0,0.55);
+      background:
+        radial-gradient(circle at 88% 20%, rgba(200,255,0,0.18), transparent 34%),
+        linear-gradient(135deg, rgba(21,21,21,0.98), rgba(8,8,8,0.98));
+      padding: 32px;
+      text-decoration: none;
+      color: var(--white);
+      display: block;
+      position: relative;
+      overflow: hidden;
+      transition: 0.25s ease;
+      text-align: center;
+    }
+
+    .train-cta:hover {
+      transform: translateY(-3px);
+      border-color: var(--green);
+      box-shadow: 0 0 40px rgba(200,255,0,0.08);
+    }
+
+    .train-cta .kicker {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .train-cta strong {
+      font-family: "Anton", sans-serif;
+      font-size: clamp(48px, 4.5vw, 76px);
+      line-height: 0.88;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .train-cta strong span {
+      color: var(--green);
+    }
+
+    .train-cta small {
+      color: var(--gray);
+      font-size: 11px;
+      line-height: 1.6;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: block;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .train-cta.locked {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .train-cta.locked:hover {
+      transform: none;
+      border-color: rgba(200,255,0,0.45);
+    }
+
+  </style>
+</head>
+
+<body class="checking-access">
+
+  <div class="access-loader">Cargando cuenta...</div>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">MARIAN<span>•</span>TRAINING</a>
+
+    <div class="nav-actions">
+      <button class="btn secondary" onclick="openDrawer()">Mis datos</button>
+      <button class="btn" onclick="logout()">Salir</button>
+    </div>
+  </header>
+
+  <main class="hero">
+    <section>
+      <div class="eyebrow">Panel privado · Acceso atleta</div>
+
+      <h1>
+        Mi
+        <span>cuenta</span>
+      </h1>
+
+      <p id="welcomeText">
+        Cargando datos del usuario...
+      </p>
+
+      <div class="quick-actions">
+        <a href="seleccionar-nivel-protegida.html" class="action-card">
+          <strong>Elegir <span>nivel</span></strong>
+          <small>Ir a la página para seleccionar nivel de entrenamiento.</small>
+        </a>
+
+        <a href="planes-protegida.html" class="action-card">
+          <strong>Elegir <span>plan</span></strong>
+          <small>Ir a elegir o cambiar el plan contratado.</small>
+        </a>
+      </div>
+
+
+    </section>
+
+    <section class="right-column">
+
+      <div class="status-card">
+        <h2>Estado <span>plan</span></h2>
+
+        <div class="status-list">
+          <div class="status-item">
+            <label>Email</label>
+            <span id="statusEmail">-</span>
+          </div>
+
+          <div class="status-item">
+            <label>Nivel</label>
+            <span id="statusNivel">-</span>
+          </div>
+
+          <div class="status-item">
+            <label>Plan</label>
+            <span id="statusPlan">-</span>
+          </div>
+
+          <div class="status-item">
+            <label>Vigencia</label>
+            <span id="statusVigencia">-</span>
+          </div>
+        </div>
+      </div>
+
+      <a id="trainBtn" href="#" class="train-cta">
+        <span class="kicker">Acceso entrenamiento</span>
+        <strong>A <span>entrenar</span> →</strong>
+        <small id="trainHint">
+          Cargando ruta según tu plan y nivel...
+        </small>
+      </a>
+
+    </section>
+  </main>
+
+  <div id="drawerOverlay" class="drawer-overlay" onclick="closeDrawer()"></div>
+
+  <aside id="profileDrawer" class="profile-drawer">
+    <div class="drawer-head">
+      <h3>Datos <span>usuario</span></h3>
+      <button class="close-btn" onclick="closeDrawer()">×</button>
+    </div>
+
+    <div class="profile-row">
+      <label>Nombre</label>
+      <div id="drawerNombre">-</div>
+    </div>
+
+    <div class="profile-row">
+      <label>Email</label>
+      <div id="drawerEmail">-</div>
+    </div>
+
+    <div class="profile-row">
+      <label>Nivel de entrenamiento</label>
+      <div id="drawerNivel">-</div>
+    </div>
+
+    <div class="profile-row">
+      <label>Plan contratado</label>
+      <div id="drawerPlan">-</div>
+    </div>
+
+    <div class="profile-row">
+      <label>Número de mes</label>
+      <div id="drawerMes">-</div>
+    </div>
+
+    <div class="profile-row">
+      <label>Pago activo</label>
+      <div id="drawerPago">-</div>
+    </div>
+
+    <div class="profile-row">
+      <label>Vigencia del plan</label>
+      <div id="drawerVigencia">-</div>
+    </div>
+
+    <div class="drawer-actions">
+      <a id="drawerTrainBtn" href="#" class="btn">A entrenar →</a>
+      <a href="seleccionar-nivel-protegida.html" class="btn secondary">Seleccionar nivel →</a>
+      <a href="planes-protegida.html" class="btn secondary">Seleccionar plan →</a>
+    </div>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL = "https://rdrqxgedxxyuresgzhwg.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_v-cw9VxJd1za8bBabHRyFQ_ZmUGSF5r";
+
+    const supabaseClient = supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const drawer = document.getElementById("profileDrawer");
+    const overlay = document.getElementById("drawerOverlay");
+
+    function openDrawer() {
+      drawer.classList.add("open");
+      overlay.classList.add("open");
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove("open");
+      overlay.classList.remove("open");
+    }
+
+    function formatDate(value) {
+      if (!value) return "Sin fecha";
+      const date = new Date(value);
+      return date.toLocaleDateString("es-AR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      });
+    }
+
+    function planIsValid(profile) {
+      const now = new Date();
+      const vencimiento = profile.fecha_vencimiento
+        ? new Date(profile.fecha_vencimiento)
+        : null;
+
+      return profile.pago_activo && vencimiento && vencimiento > now;
+    }
+
+    function getRoutineUrl(profile) {
+      /*
+        Mapeo provisorio:
+        Por ahora todas las combinaciones de plan + nivel van a la misma rutina.
+        Más adelante cambiás cada caso por su archivo real.
+      */
+      const routes = {
+        "fuerza-1": {
+          basico: "rutina-fuerza-3-local-protegida.html",
+          moderado: "rutina-fuerza-3-local-protegida.html",
+          avanzado: "rutina-fuerza-3-local-protegida.html"
+        },
+        "fuerza-3": {
+          basico: "rutina-fuerza-3-local-protegida.html",
+          moderado: "rutina-fuerza-3-local-protegida.html",
+          avanzado: "rutina-fuerza-3-local-protegida.html"
+        },
+        "fuerza-5": {
+          basico: "rutina-fuerza-3-local-protegida.html",
+          moderado: "rutina-fuerza-3-local-protegida.html",
+          avanzado: "rutina-fuerza-3-local-protegida.html"
+        },
+        running: {
+          basico: "seleccionar-semana-ruta-dinamica.html",
+          moderado: "rutina-fuerza-3-local-protegida.html",
+          avanzado: "rutina-fuerza-3-local-protegida.html"
+        },
+        hybrid: {
+          basico: "rutina-fuerza-3-local-protegida.html",
+          moderado: "rutina-fuerza-3-local-protegida.html",
+          avanzado: "rutina-fuerza-3-local-protegida.html"
+        }
+      };
+
+      const plan = profile.plan || "fuerza-3";
+      const nivel = profile.nivel || "basico";
+
+      if (routes[plan] && routes[plan][nivel]) {
+        return routes[plan][nivel];
+      }
+
+      return "seleccionar-semana-ruta-dinamica.html";
+    }
+
+    function fillProfile(profile) {
+      const fullName = [profile.nombre, profile.apellido].filter(Boolean).join(" ") || "Atleta";
+      const valid = planIsValid(profile);
+      const vigencia = profile.fecha_vencimiento ? formatDate(profile.fecha_vencimiento) : "Sin vigencia";
+      const routineUrl = "seleccionar-semana-ruta-dinamica.html"//getRoutineUrl(profile);
+
+      document.getElementById("welcomeText").textContent =
+        "Hola " + fullName + ". Desde este panel podés ir a seleccionar nivel, elegir plan y revisar los datos de tu acceso.";
+
+      const trainBtn = document.getElementById("trainBtn");
+      const drawerTrainBtn = document.getElementById("drawerTrainBtn");
+      const trainHint = document.getElementById("trainHint");
+
+      trainBtn.href = routineUrl;
+      drawerTrainBtn.href = routineUrl;
+
+      if (valid) {
+        trainBtn.classList.remove("locked");
+        trainHint.textContent =
+          "Ruta asignada para plan " + (profile.plan || "-") +
+          " y nivel " + (profile.nivel || "-") +
+          ". Acceso vigente hasta " + vigencia + ".";
+      } else {
+        trainBtn.classList.add("locked");
+        trainBtn.href = "planes-protegida.html";
+        drawerTrainBtn.href = "planes-protegida.html";
+        trainHint.textContent =
+          "Tu plan no está activo. Primero contratá o renová un plan para entrenar.";
+      }
+
+      document.getElementById("statusEmail").textContent = profile.email || "-";
+      document.getElementById("statusNivel").textContent = profile.nivel || "-";
+      document.getElementById("statusPlan").textContent = profile.plan || "-";
+      //document.getElementById("statusMes").textContent = profile.numero_mes || "-";
+
+      const statusVigencia = document.getElementById("statusVigencia");
+      statusVigencia.textContent = valid ? "Activo hasta " + vigencia : "Sin acceso activo";
+      statusVigencia.className = valid ? "plan-ok" : "plan-bad";
+
+      document.getElementById("drawerNombre").textContent = fullName;
+      document.getElementById("drawerEmail").textContent = profile.email || "-";
+      document.getElementById("drawerNivel").textContent = profile.nivel || "-";
+      document.getElementById("drawerPlan").textContent = profile.plan || "-";
+      document.getElementById("drawerMes").textContent = profile.numero_mes || "-";
+      document.getElementById("drawerPago").textContent = profile.pago_activo ? "Sí" : "No";
+      document.getElementById("drawerVigencia").textContent = vigencia;
+    }
+
+    async function logout() {
+      await supabaseClient.auth.signOut();
+      window.location.href = "login.html";
+    }
+
+    async function loadAccount() {
+      const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+
+      if (sessionError || !sessionData.session) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      const userId = sessionData.session.user.id;
+
+      const { data: profile, error: profileError } = await supabaseClient
+        .from("profiles")
+        .select("nombre, apellido, email, nivel, plan, numero_mes, pago_activo, fecha_pago, fecha_vencimiento")
+        .eq("id", userId)
+        .single();
+
+      if (profileError || !profile) {
+        window.location.href = "pago.html";
+        return;
+      }
+
+      fillProfile(profile);
+      document.body.classList.remove("checking-access");
+    }
+
+    loadAccount();
+  </script>
+
+</body>
+</html>

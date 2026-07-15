@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Push / Pull / Legs - Videos locales</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Mono:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: #080808;
+      --line: #2a2a2a;
+      --white: #f5f5f5;
+      --gray: #9fa7b0;
+      --green: #c8ff00;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: "Roboto Mono", monospace;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 90px 90px;
+      pointer-events: none;
+      opacity: 0.3;
+      z-index: -1;
+    }
+
+    .navbar {
+      height: 82px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 9vw;
+      background: rgba(5, 5, 5, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-family: "Anton", sans-serif;
+      font-size: 26px;
+      color: var(--white);
+      text-decoration: none;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .logo span {
+      color: var(--green);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 46px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    .btn {
+      background: var(--green);
+      color: #000;
+      padding: 18px 32px;
+      font-family: "Roboto Mono", monospace;
+      font-weight: 900;
+      font-size: 13px;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .routine-hero {
+      padding: 110px 9vw 70px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 22px;
+    }
+
+    .routine-hero h1 {
+      font-family: "Anton", sans-serif;
+      font-size: clamp(68px, 7vw, 132px);
+      line-height: 0.88;
+      text-transform: uppercase;
+      letter-spacing: -2px;
+      max-width: 980px;
+      margin-bottom: 28px;
+    }
+
+    .routine-hero p {
+      color: var(--gray);
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 620px;
+      margin-bottom: 46px;
+    }
+
+    .local-note {
+      color: var(--green);
+      font-size: 11px;
+      line-height: 1.6;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      max-width: 760px;
+      margin-top: -22px;
+      margin-bottom: 42px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 90px;
+      border-top: 1px solid var(--line);
+      padding-top: 28px;
+      max-width: 650px;
+    }
+
+    .stat strong {
+      font-family: "Anton", sans-serif;
+      display: block;
+      font-size: 38px;
+      line-height: 1;
+    }
+
+    .stat span {
+      color: var(--gray);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .day-section {
+      padding: 70px 9vw 120px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .day-section:last-child {
+      border-bottom: none;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 50px;
+      color: var(--green);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .day-number {
+      font-family: "Anton", sans-serif;
+      font-size: 86px;
+      color: var(--green);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .day-title {
+      font-family: "Anton", sans-serif;
+      font-size: clamp(44px, 5vw, 78px);
+      line-height: 0.9;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .day-title span {
+      color: var(--green);
+    }
+
+    .muscles {
+      color: var(--gray);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 62px;
+    }
+
+    .block-title {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+      margin-bottom: 30px;
+    }
+
+    .block-title h2 {
+      font-family: "Anton", sans-serif;
+      font-size: 30px;
+      text-transform: uppercase;
+    }
+
+    .block-title span {
+      color: var(--gray);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 58px;
+    }
+
+    .exercise-grid:last-child {
+      margin-bottom: 0;
+    }
+
+    .exercise-card {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      min-width: 0;
+    }
+
+    .video {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: #000;
+    }
+
+    .video video {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      object-fit: cover;
+      background: #000;
+    }
+
+    .exercise-info {
+      padding: 22px 24px 26px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: end;
+    }
+
+    .exercise-info h3 {
+      font-family: "Anton", sans-serif;
+      font-size: 28px;
+      line-height: 1;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .exercise-info p {
+      color: var(--gray);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .sets {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 900px) {
+      .navbar {
+        padding: 0 24px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .btn {
+        padding: 15px 18px;
+        font-size: 11px;
+      }
+
+      .routine-hero {
+        padding: 80px 24px 50px;
+      }
+
+      .stats {
+        gap: 36px;
+        flex-wrap: wrap;
+      }
+
+      .day-section {
+        padding: 55px 24px 80px;
+      }
+
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .exercise-info {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    body.checking-access main,
+    body.checking-access header {
+      display: none;
+    }
+
+    .access-loader {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #050505;
+      color: #c8ff00;
+      font-family: "Roboto Mono", monospace;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 24px;
+    }
+
+    body:not(.checking-access) .access-loader {
+      display: none;
+    }
+
+  </style>
+</head>
+
+<body class="checking-access">
+
+  <div class="access-loader">Verificando acceso...</div>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">MARIAN<span>•</span>TRAINING</a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html#metodo">Método</a></li>
+        <li><a href="index.html#planes">Planes</a></li>
+        <li><a href="index.html#coach">Coach</a></li>
+      </ul>
+    </nav>
+
+    <a href="cuenta.html" class="btn">Volver</a>
+  </header>
+
+  <main>
+
+    <section class="routine-hero">
+      <div class="eyebrow">02. Core · Fuerza · 3 días / sem</div>
+
+      <h1>Push / Pull / Legs</h1>
+
+      <p>
+        El split más eficiente para 3 sesiones semanales.
+        Cada día trabaja un patrón de movimiento completo,
+        con videos técnicos por grupo muscular.
+      </p>
+
+      <p class="local-note">
+        Esta versión usa videos locales en la carpeta mov/ y previsualizaciones locales en la carpeta img/.
+      </p>
+
+      <div class="stats">
+        <div class="stat">
+          <strong>3</strong>
+          <span>Días / sem</span>
+        </div>
+
+        <div class="stat">
+          <strong>60'</strong>
+          <span>Duración</span>
+        </div>
+
+        <div class="stat">
+          <strong>1-3</strong>
+          <span>Nivel</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="day-section" id="dia-1">
+      <a href="index.html#planes" class="back-link">← Volver a planes</a>
+
+      <div class="day-number">01</div>
+
+      <h2 class="day-title">
+        Día 01 / <span>Push</span>
+      </h2>
+
+      <div class="muscles">
+        Pecho · Hombros · Tríceps
+      </div>
+
+      <div class="block-title">
+        <h2>Pecho</h2>
+        <span>2 ejercicios</span>
+      </div>
+
+      <div class="exercise-grid">
+        <article class="exercise-card">
+          <div class="video">
+            <video controls preload="metadata" poster="./img/press-banca.jpg">
+              <source src="./mov/press-banca.mp4" type="video/mp4">
+              Tu navegador no soporta video HTML5.
+            </video>
+          </div>
+
+          <div class="exercise-info">
+            <div>
+              <h3>Press de banca</h3>
+              <p>→ Fuerza total del tren superior</p>
+            </div>
+            <div class="sets">4 × 6-8</div>
+          </div>
+        </article>
+
+        <article class="exercise-card">
+          <div class="video">
+            <video controls preload="metadata" poster="./img/press-inclinado.jpg">
+              <source src="./mov/press-inclinado.mp4" type="video/mp4">
+              Tu navegador no soporta video HTML5.
+            </video>
+          </div>
+
+          <div class="exercise-info">
+            <div>
+              <h3>Press inclinado con mancuernas</h3>
+              <p>→ Fibras claviculares del pectoral</p>
+            </div>
+            <div class="sets">3 × 8-10</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="block-title">
+        <h2>Hombros y tríceps</h2>
+        <span>2 ejercicios</span>
+      </div>
+
+      <div class="exercise-grid">
+        <article class="exercise-card">
+          <div class="video">
+            <video controls preload="metadata" poster="./img/press-militar.jpg">
+              <source src="./mov/press-militar.mp4" type="video/mp4">
+              Tu navegador no soporta video HTML5.
+            </video>
+          </div>
+
+          <div class="exercise-info">
+            <div>
+              <h3>Press militar</h3>
+              <p>→ Empuje vertical y estabilidad</p>
+            </div>
+            <div class="sets">3 × 6-8</div>
+          </div>
+        </article>
+
+        <article class="exercise-card">
+          <div class="video">
+            <video controls preload="metadata" poster="./img/fondos-paralelas.jpg">
+              <source src="./mov/fondos-paralelas.mp4" type="video/mp4">
+              Tu navegador no soporta video HTML5.
+            </video>
+          </div>
+
+          <div class="exercise-info">
+            <div>
+              <h3>Fondos en paralelas</h3>
+              <p>→ Tríceps, pecho bajo y control</p>
+            </div>
+            <div class="sets">3 × 8-12</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="day-section" id="dia-2">
+      <div class="day-number">02</div>
+
+      <h2 class="day-title">
+        Día 02 / <span>Pull</span>
+      </h2>
+
+      <div class="muscles">
+        Espalda · Bíceps · Deltoide posterior
+      </div>
+
+      <div class="block-title">
+        <h2>Espalda</h2>
+        <span>2 ejercicios</span>
+      </div>
+
+      <div class="exercise-grid">
+        <article class="exercise-card">
+          <div class="video">
+            <video controls preload="metadata" poster="./img/dominadas.jpg">
+              <source src="./mov/dominadas.mp4" type="video/mp4">
+              Tu navegador no soporta video HTML5.
+            </video>
+          </div>
+
+          <div class="exercise-info">
+            <div>
+              <h3>Dominadas</h3>
+              <p>→ Tracción vertical y dorsales</p>
+            </div>
+            <div class="sets">4 × 6-10</div>
+          </div>
+        </article>
+
+        <article class="exercise-card">
+          <div class="video">
+            <video controls preload="metadata" poster="./img/remo-barra.jpg">
+              <source src="./mov/remo-barra.mp4" type="video/mp4">
+              Tu navegador no soporta video HTML5.
+            </video>
+          </div>
+
+          <div class="exercise-info">
+            <div>
+              <h3>Remo con barra</h3>
+              <p>→ Grosor de espalda y control escapular</p>
+            </div>
+            <div class="sets">4 × 8-10</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="block-title">
+        <h2>Bíceps y posterior</h2>
+        <span>2 ejercicios</span>
+      </div>
+
+      <div class="exercise-grid">
+        <article class="exercise-card">
+          <div class="video">
+            <video controls preload="metadata" poster="./img/curl-barra.jpg">
+              <source src="./mov/curl-barra.mp4" type="video/mp4">
+              Tu navegador no soporta video HTML5.
+            </video>
+          </div>
+
+          <div class="exercise-info">
+            <div>
+              <h3>Curl con barra</h3>
+              <p>→ Fuerza base de bíceps</p>
+            </div>
+            <div class="sets">3 × 8-12</div>
+          </div>
+        </article>
+
+        <article class="exercise-card">
+          <div class="video">
+            <video controls preload="metadata" poster="./img/face-pull.jpg">
+              <source src="./mov/face-pull.mp4" type="video/mp4">
+              Tu navegador no soporta video HTML5.
+            </video>
+          </div>
+
+          <div class="exercise-info">
+            <div>
+              <h3>Face pull</h3>
+              <p>→ Deltoide posterior y salud escapular</p>
+            </div>
+            <div class="sets">3 × 12-15</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="day-section" id="dia-3">
+      <div class="day-number">03</div>
+
+      <h2 class="day-title">
+        Día 03 / <span>Legs</span>
+      </h2>
+
+      <div class="muscles">
+        Cuádriceps · Isquios · Glúteos · Gemelos
+      </div>
+
+      <div class="block-title">
+        <h2>Piernas</h2>
+        <span>2 ejercicios</span>
+      </div>
+
+      <div class="exercise-grid">
+        <article class="exercise-card">
+          <div class="video">
+            <video controls preload="metadata" poster="./img/sentadilla.jpg">
+              <source src="./mov/sentadilla.mp4" type="video/mp4">
+              Tu navegador no soporta video HTML5.
+            </video>
+          </div>
+
+          <div class="exercise-info">
+            <div>
+              <h3>Sentadilla</h3>
+              <p>→ Fuerza total del tren inferior</p>
+            </div>
+            <div class="sets">4 × 5-8</div>
+          </div>
+        </article>
+
+        <article class="exercise-card">
+          <div class="video">
+            <video controls preload="metadata" poster="./img/peso-muerto-rumano.jpg">
+              <source src="./mov/peso-muerto-rumano.mp4" type="video/mp4">
+              Tu navegador no soporta video HTML5.
+            </video>
+          </div>
+
+          <div class="exercise-info">
+            <div>
+              <h3>Peso muerto rumano</h3>
+              <p>→ Isquios, glúteos y bisagra de cadera</p>
+            </div>
+            <div class="sets">4 × 8-10</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="block-title">
+        <h2>Accesorios</h2>
+        <span>2 ejercicios</span>
+      </div>
+
+      <div class="exercise-grid">
+        <article class="exercise-card">
+          <div class="video">
+            <video controls preload="metadata" poster="./img/prensa-piernas.jpg">
+              <source src="./mov/prensa-piernas.mp4" type="video/mp4">
+              Tu navegador no soporta video HTML5.
+            </video>
+          </div>
+
+          <div class="exercise-info">
+            <div>
+              <h3>Prensa de piernas</h3>
+              <p>→ Volumen de cuádriceps y estabilidad</p>
+            </div>
+            <div class="sets">3 × 10-12</div>
+          </div>
+        </article>
+
+        <article class="exercise-card">
+          <div class="video">
+            <video controls preload="metadata" poster="./img/elevacion-gemelos.jpg">
+              <source src="./mov/elevacion-gemelos.mp4" type="video/mp4">
+              Tu navegador no soporta video HTML5.
+            </video>
+          </div>
+
+          <div class="exercise-info">
+            <div>
+              <h3>Elevación de gemelos</h3>
+              <p>→ Tobillo fuerte y resistencia local</p>
+            </div>
+            <div class="sets">4 × 12-20</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL = "https://rdrqxgedxxyuresgzhwg.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_v-cw9VxJd1za8bBabHRyFQ_ZmUGSF5r";
+
+    const supabaseClient = supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    async function checkAccess() {
+      const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+
+      if (sessionError || !sessionData.session) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      const userId = sessionData.session.user.id;
+
+      const { data: profile, error: profileError } = await supabaseClient
+        .from("profiles")
+        .select("pago_activo, fecha_vencimiento")
+        .eq("id", userId)
+        .single();
+
+      if (profileError || !profile) {
+        window.location.href = "pago.html";
+        return;
+      }
+
+      const ahora = new Date();
+      const vencimiento = profile.fecha_vencimiento
+        ? new Date(profile.fecha_vencimiento)
+        : null;
+
+      if (!profile.pago_activo || !vencimiento || vencimiento < ahora) {
+        window.location.href = "pago.html";
+        return;
+      }
+
+      document.body.classList.remove("checking-access");
+    }
+
+    checkAccess();
+  </script>
+
+</body>
+</html>
