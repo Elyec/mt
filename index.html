@@ -353,8 +353,8 @@
     }
 
     .modal {
-      width: min(1080px, 100%);
-      max-height: calc(100vh - 56px);
+      width: min(920px, 100%);
+      max-height: calc(100vh - 32px);
       border: 1px solid var(--line);
       background:
         radial-gradient(circle at 85% 12%, rgba(200,255,0,0.14), transparent 34%),
@@ -391,12 +391,11 @@
 
     .modal-content {
       display: grid;
-      grid-template-columns: 1fr 1.05fr;
+      grid-template-columns: 1fr;
     }
 
     .modal-info {
       padding: 54px;
-      border-right: 1px solid var(--line);
     }
 
     .modal-level {
@@ -491,10 +490,11 @@
     }
 
     .modal-video-wrap {
-      padding: 54px;
+      padding: 0;
+      margin: 26px 0 28px;
       display: grid;
       align-content: center;
-      gap: 18px;
+      gap: 14px;
     }
 
     .preview-frame {
@@ -577,10 +577,12 @@
       .modal-info {
         padding: 34px;
         border-right: none;
-        border-bottom: 1px solid var(--line);
       }
 
-      .modal-video-wrap { padding: 34px; }
+      .modal-video-wrap {
+        padding: 0;
+        margin: 22px 0 24px;
+      }
       .modal-actions { grid-template-columns: 1fr; }
 
       .footer {
@@ -775,21 +777,23 @@
           <div id="modalLevel" class="modal-level">01. Starter</div>
           <h3 id="modalTitle">Fuerza <span>1 día</span></h3>
           <div id="modalSubtitle" class="modal-subtitle">Fuerza · 1 día / semana</div>
+
+          <div class="modal-video-wrap">
+            <div class="preview-frame">
+              <video id="modalVideo" controls preload="metadata" playsinline>
+                Tu navegador no soporta video HTML5.
+              </video>
+            </div>
+
+          </div>
+
           <p id="modalDescription" class="modal-description">Cargando descripción del plan...</p>
 
           <ul id="modalFeatures" class="modal-list"></ul>
 
           <div class="modal-actions">
             <a id="modalContract" href="login-supabase-real.html" class="modal-action green">Contratar plan →</a>
-            <button id="modalCancel" type="button" class="modal-action">Seguir mirando</button>
-          </div>
-        </section>
-
-        <section class="modal-video-wrap">
-          <div class="preview-frame">
-            <video id="modalVideo" controls preload="metadata" playsinline>
-              Tu navegador no soporta video HTML5.
-            </video>
+            <button id="modalCancel" type="button" class="modal-action">Volver a los planes</button>
           </div>
         </section>
       </div>
