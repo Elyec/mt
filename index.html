@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>Marian Training</title>
 
-  <!-- Tipografías -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Mono:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -21,15 +21,9 @@
       --green: #c8ff00;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       background: var(--bg);
@@ -43,15 +37,16 @@
       position: fixed;
       inset: 0;
       background:
+        radial-gradient(circle at 72% 18%, rgba(200,255,0,0.12), transparent 30%),
         linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-      background-size: 90px 90px;
+      background-size: auto, 90px 90px, 90px 90px;
       pointer-events: none;
-      opacity: 0.35;
+      opacity: 0.95;
       z-index: -1;
     }
 
-    /* ================= NAVBAR ================= */
+    body.modal-open { overflow: hidden; }
 
     .navbar {
       height: 82px;
@@ -76,9 +71,7 @@
       line-height: 1;
     }
 
-    .logo span {
-      color: var(--green);
-    }
+    .logo span { color: var(--green); }
 
     .nav-links {
       display: flex;
@@ -95,9 +88,7 @@
       text-transform: uppercase;
     }
 
-    .nav-links a:hover {
-      color: var(--green);
-    }
+    .nav-links a:hover { color: var(--green); }
 
     .btn {
       background: var(--green);
@@ -113,11 +104,7 @@
       display: inline-block;
     }
 
-    .btn:hover {
-      filter: brightness(0.9);
-    }
-
-    /* ================= HERO ================= */
+    .btn:hover { filter: brightness(0.9); }
 
     .hero {
       padding: 150px 9vw 80px;
@@ -151,11 +138,7 @@
       margin-bottom: 14px;
     }
 
-    /* ================= FASES ================= */
-
-    .phases {
-      padding: 40px 9vw 120px;
-    }
+    .phases { padding: 40px 9vw 120px; }
 
     .cards {
       display: grid;
@@ -170,9 +153,7 @@
       border-right: 1px solid var(--line);
     }
 
-    .card:last-child {
-      border-right: none;
-    }
+    .card:last-child { border-right: none; }
 
     .number {
       font-family: "Anton", sans-serif;
@@ -196,8 +177,6 @@
       line-height: 1.65;
       max-width: 420px;
     }
-
-    /* ================= PLANES ================= */
 
     .plans {
       padding: 90px 9vw 130px;
@@ -249,13 +228,8 @@
       position: relative;
     }
 
-    .plan-card:nth-child(3n) {
-      border-right: none;
-    }
-
-    .plan-card.featured {
-      background: var(--panel-2);
-    }
+    .plan-card:nth-child(3n) { border-right: none; }
+    .plan-card.featured { background: var(--panel-2); }
 
     .badge {
       position: absolute;
@@ -324,7 +298,6 @@
       margin-bottom: 34px;
     }
 
-    .plan-btn,
     .plan-btn-link {
       width: 100%;
       height: 52px;
@@ -343,13 +316,11 @@
       justify-content: center;
     }
 
-    .plan-btn:hover,
     .plan-btn-link:hover {
       border-color: var(--green);
       color: var(--green);
     }
 
-    .plan-btn.green,
     .plan-btn-link.green {
       background: var(--green);
       color: #000;
@@ -362,7 +333,193 @@
       border-bottom: 1px solid var(--line);
     }
 
-    /* ================= FOOTER ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.78);
+      backdrop-filter: blur(8px);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      padding: 28px;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      width: min(1080px, 100%);
+      max-height: calc(100vh - 56px);
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 85% 12%, rgba(200,255,0,0.14), transparent 34%),
+        linear-gradient(135deg, rgba(21,21,21,0.98), rgba(5,5,5,0.98));
+      overflow-y: auto;
+      position: relative;
+      transform: translateY(22px) scale(0.98);
+      transition: transform 0.25s ease;
+      box-shadow: 0 40px 90px rgba(0,0,0,0.65);
+    }
+
+    .modal-overlay.open .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--line);
+      background: #050505;
+      color: var(--white);
+      font-size: 26px;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .modal-close:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .modal-content {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+    }
+
+    .modal-info {
+      padding: 54px;
+      border-right: 1px solid var(--line);
+    }
+
+    .modal-level {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .modal-info h3 {
+      font-family: "Anton", sans-serif;
+      font-size: clamp(48px, 5vw, 84px);
+      line-height: 0.9;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .modal-info h3 span {
+      color: var(--green);
+      display: block;
+    }
+
+    .modal-subtitle {
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 22px;
+    }
+
+    .modal-description {
+      color: var(--gray);
+      font-size: 14px;
+      line-height: 1.75;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 28px;
+    }
+
+    .modal-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .modal-list li {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .modal-action {
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      background: transparent;
+      font-family: "Roboto Mono", monospace;
+    }
+
+    .modal-action:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .modal-action.green {
+      background: var(--green);
+      border-color: var(--green);
+      color: #000;
+    }
+
+    .modal-video-wrap {
+      padding: 54px;
+      display: grid;
+      align-content: center;
+      gap: 18px;
+    }
+
+    .preview-frame {
+      border: 1px solid var(--line);
+      background: #000;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .preview-frame video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      background: #000;
+    }
+
+    .preview-caption {
+      color: var(--gray);
+      font-size: 11px;
+      line-height: 1.6;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
 
     .footer {
       border-top: 1px solid var(--line);
@@ -376,38 +533,19 @@
       gap: 20px;
     }
 
-    /* ================= RESPONSIVE ================= */
-
     @media (max-width: 900px) {
-      .navbar {
-        padding: 0 24px;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .btn {
-        padding: 15px 20px;
-        font-size: 11px;
-      }
+      .navbar { padding: 0 24px; }
+      .nav-links { display: none; }
+      .btn { padding: 15px 20px; font-size: 11px; }
 
       .hero {
         grid-template-columns: 1fr;
         padding: 100px 24px 50px;
       }
 
-      .hero p {
-        font-size: 14px;
-      }
-
-      .phases {
-        padding: 30px 24px 80px;
-      }
-
-      .cards {
-        grid-template-columns: 1fr;
-      }
+      .hero p { font-size: 14px; }
+      .phases { padding: 30px 24px 80px; }
+      .cards { grid-template-columns: 1fr; }
 
       .card {
         border-right: none;
@@ -415,35 +553,35 @@
         padding: 42px 32px;
       }
 
-      .card:last-child {
-        border-bottom: none;
-      }
-
-      .plans {
-        padding: 70px 24px;
-      }
+      .card:last-child { border-bottom: none; }
+      .plans { padding: 70px 24px; }
 
       .plans-header {
         grid-template-columns: 1fr;
         margin-bottom: 50px;
       }
 
-      .plan-grid {
-        grid-template-columns: 1fr;
-      }
+      .plan-grid { grid-template-columns: 1fr; }
 
       .plan-card {
         border-right: none;
         padding: 40px 30px;
       }
 
-      .plan-card:nth-child(3n) {
+      .plan-card:nth-child(3n) { border-right: none; }
+      .empty-card { display: none; }
+
+      .modal-overlay { padding: 14px; }
+      .modal-content { grid-template-columns: 1fr; }
+
+      .modal-info {
+        padding: 34px;
         border-right: none;
+        border-bottom: 1px solid var(--line);
       }
 
-      .empty-card {
-        display: none;
-      }
+      .modal-video-wrap { padding: 34px; }
+      .modal-actions { grid-template-columns: 1fr; }
 
       .footer {
         padding: 30px 24px;
@@ -462,17 +600,14 @@
       <ul class="nav-links">
         <li><a href="#metodo">Método</a></li>
         <li><a href="#planes">Planes</a></li>
-        <li><a href="#coach">Coach</a></li>
+        <li><a href="#coach"></a></li>
       </ul>
     </nav>
 
-    <!--<a href="#planes" class="btn">Empezar ahora</a> -->
     <a href="login-supabase-real.html" class="btn">Empezar ahora</a>
   </header>
 
   <main>
-
-    <!-- ================= MÉTODO ================= -->
 
     <section class="hero" id="metodo">
       <div>
@@ -485,7 +620,7 @@
       <div>
         <p>
           Un sistema diseñado para eliminar la incertidumbre.
-          Sin motivación pasajera, solo proceso.
+          Sin motivación pasajera, solo proceso y superación.
         </p>
       </div>
     </section>
@@ -523,8 +658,6 @@
       </div>
     </section>
 
-    <!-- ================= PLANES ================= -->
-
     <section class="plans" id="planes">
       <div class="plans-header">
         <div>
@@ -548,85 +681,61 @@
           <div class="plan-level">01. Starter</div>
           <h3>Fuerza 1 día</h3>
           <div class="plan-subtitle">Fuerza · 1 día / sem</div>
-
           <div class="price">$25<span>.000/mes</span></div>
-
           <div class="plan-tag">→ Full body semanal</div>
           <p class="plan-desc">
-            Una sesión de cuerpo completo diseñada para quien tiene poca
-            disponibilidad pero busca mantener y progresar en fuerza.
-            Máxima densidad, cero relleno.
+            Una sesión de cuerpo completo diseñada para quien tiene poca disponibilidad pero busca mantener y progresar en fuerza.
           </p>
-
-          <a href="seleccionar-semana.html" class="plan-btn-link">Ver rutina</a>
+          <button type="button" class="plan-btn-link green" data-plan="fuerza-1">Ver rutina</button>
         </article>
 
         <article class="plan-card">
           <div class="plan-level">02. Core</div>
           <h3>Fuerza 3 días</h3>
           <div class="plan-subtitle">Fuerza · 3 días / sem</div>
-
           <div class="price">$50<span>.000/mes</span></div>
-
           <div class="plan-tag">→ Push / Pull / Legs</div>
           <p class="plan-desc">
-            El split más eficiente para 3 sesiones semanales.
-            Cada día trabaja un patrón de movimiento completo,
-            con videos técnicos por grupo muscular.
+            El split más eficiente para 3 sesiones semanales. Cada día trabaja un patrón de movimiento completo.
           </p>
-
-          <a href="seleccionar-semana.html" class="plan-btn-link">Ver rutina</a>
+          <button type="button" class="plan-btn-link green" data-plan="fuerza-3">Ver rutina</button>
         </article>
 
         <article class="plan-card">
           <div class="plan-level">03. Advanced</div>
           <h3>Fuerza 5 días</h3>
           <div class="plan-subtitle">Fuerza · 5 días / sem</div>
-
           <div class="price">$75<span>.000/mes</span></div>
-
           <div class="plan-tag">→ Split de alta frecuencia</div>
           <p class="plan-desc">
-            Cinco sesiones semanales dedicando cada día a un grupo muscular
-            principal. Volumen alto, recuperación específica y progresión medible.
+            Cinco sesiones semanales dedicando cada día a un grupo muscular principal. Volumen alto y progresión medible.
           </p>
-
-          <a href="seleccionar-semana.html" class="plan-btn-link">Ver rutina</a>
+          <button type="button" class="plan-btn-link green" data-plan="fuerza-5">Ver rutina</button>
         </article>
 
         <article class="plan-card">
           <div class="plan-level">04. Endurance</div>
           <h3>Running</h3>
           <div class="plan-subtitle">Running</div>
-
           <div class="price">$75<span>.000/mes</span></div>
-
           <div class="plan-tag">→ Sistema de carrera</div>
           <p class="plan-desc">
-            Programa periodizado de 4 sesiones semanales: rodaje base,
-            series, tempo y tirada larga. Progresión por zonas de intensidad
-            y control de cadencia.
+            Programa periodizado de 4 sesiones semanales: rodaje base, series, tempo y tirada larga.
           </p>
-
-          <a href="seleccionar-semana.html" class="plan-btn-link">Ver rutina</a>
+          <button type="button" class="plan-btn-link green" data-plan="running">Ver rutina</button>
         </article>
 
         <article class="plan-card featured">
           <div class="badge">Más completo</div>
-
           <div class="plan-level">05. Hybrid</div>
           <h3>Plan completo</h3>
           <div class="plan-subtitle">Musculación + Running</div>
-
           <div class="price">$100<span>.000/mes</span></div>
-
           <div class="plan-tag">→ Hybrid athlete</div>
           <p class="plan-desc">
-            La combinación total: 3 días de fuerza y 3 sesiones de running.
-            Máximo desarrollo físico, rendimiento y capacidad aeróbica.
+            La combinación total: 3 días de fuerza y 3 sesiones de running. Máximo desarrollo físico y rendimiento.
           </p>
-
-          <a href="seleccionar-semana.html" class="plan-btn-link green">Ver rutina</a>
+          <button type="button" class="plan-btn-link green" data-plan="hybrid">Ver rutina</button>
         </article>
 
         <div class="empty-card"></div>
@@ -634,13 +743,11 @@
       </div>
     </section>
 
-    <!-- ================= COACH ================= -->
-
     <section class="hero" id="coach">
       <div>
         <h1>
-          Coach
-          <span>sin humo</span>
+          superate
+          <span>dia a dia</span>
         </h1>
       </div>
 
@@ -658,6 +765,166 @@
     <span>Marian Training © 2026</span>
     <span>Proceso · Fuerza · Rendimiento</span>
   </footer>
+
+  <div id="planModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Cerrar">×</button>
+
+      <div class="modal-content">
+        <section class="modal-info">
+          <div id="modalLevel" class="modal-level">01. Starter</div>
+          <h3 id="modalTitle">Fuerza <span>1 día</span></h3>
+          <div id="modalSubtitle" class="modal-subtitle">Fuerza · 1 día / semana</div>
+          <p id="modalDescription" class="modal-description">Cargando descripción del plan...</p>
+
+          <ul id="modalFeatures" class="modal-list"></ul>
+
+          <div class="modal-actions">
+            <a id="modalContract" href="login-supabase-real.html" class="modal-action green">Contratar plan →</a>
+            <button id="modalCancel" type="button" class="modal-action">Seguir mirando</button>
+          </div>
+        </section>
+
+        <section class="modal-video-wrap">
+          <div class="preview-frame">
+            <video id="modalVideo" controls preload="metadata" playsinline>
+              Tu navegador no soporta video HTML5.
+            </video>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const planData = {
+      "fuerza-1": {
+        level: "01. Starter",
+        title: "Fuerza 1 día",
+        subtitle: "Fuerza · 1 día / semana",
+        description: "Plan full body semanal para personas con poca disponibilidad. Una sesión completa, directa y densa para mantener técnica, fuerza base y progresión sin llenar la semana de volumen innecesario.",
+        features: ["1 sesión semanal", "Full body completo", "Ideal para agenda ajustada", "Videos técnicos por ejercicio"],
+        video: "./mov/preview-fuerza-1.mp4",
+        poster: "./img/preview-fuerza-1.png"
+      },
+      "fuerza-3": {
+        level: "02. Core",
+        title: "Fuerza 3 días",
+        subtitle: "Push / Pull / Legs",
+        description: "Plan de fuerza estructurado en tres días: empuje, tracción y piernas. Permite trabajar todo el cuerpo con buena frecuencia, técnica controlada y una progresión clara semana a semana.",
+        features: ["3 sesiones semanales", "Push / Pull / Legs", "Buena frecuencia muscular", "Progresión semanal"],
+        video: "./mov/preview-fuerza-3.mp4",
+        poster: "./img/preview-fuerza-3.png"
+      },
+      "fuerza-5": {
+        level: "03. Advanced",
+        title: "Fuerza 5 días",
+        subtitle: "Split de alta frecuencia",
+        description: "Plan para quienes ya tienen constancia y toleran mayor volumen. Divide la semana en cinco sesiones, con foco por grupo muscular, recuperación específica y ajustes finos de intensidad.",
+        features: ["5 sesiones semanales", "Volumen alto", "Mayor especificidad", "Para atletas con experiencia"],
+        video: "./mov/preview-fuerza-5.mp4",
+        poster: "./img/preview-fuerza-5.png"
+      },
+      "running": {
+        level: "04. Endurance",
+        title: "Running",
+        subtitle: "Sistema de carrera",
+        description: "Programa de running con sesiones organizadas por objetivo: base aeróbica, series, tempo y tirada larga. Pensado para progresar sin improvisar cargas ni intensidades.",
+        features: ["4 sesiones semanales", "Rodaje + series + tempo", "Control de intensidad", "Progresión de carrera"],
+        video: "./mov/preview-running.mp4",
+        poster: "./img/preview-running.png"
+      },
+      "hybrid": {
+        level: "05. Hybrid",
+        title: "Plan completo",
+        subtitle: "Musculación + Running",
+        description: "El plan más completo: combina fuerza y running dentro de una estructura semanal equilibrada. Ideal para mejorar composición corporal, rendimiento, capacidad aeróbica y potencia general.",
+        features: ["Fuerza + running", "3 días de fuerza", "3 sesiones de running", "Desarrollo físico integral"],
+        video: "./mov/preview-hybrid.mp4",
+        poster: "./img/preview-hybrid.png"
+      }
+    };
+
+    const modal = document.getElementById("planModal");
+    const modalClose = document.getElementById("modalClose");
+    const modalCancel = document.getElementById("modalCancel");
+    const modalLevel = document.getElementById("modalLevel");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSubtitle = document.getElementById("modalSubtitle");
+    const modalDescription = document.getElementById("modalDescription");
+    const modalFeatures = document.getElementById("modalFeatures");
+    const modalVideo = document.getElementById("modalVideo");
+    const modalContract = document.getElementById("modalContract");
+
+    function titleWithGreenLastWord(title) {
+      const parts = title.trim().split(" ");
+      if (parts.length <= 1) return title;
+      const last = parts.pop();
+      return parts.join(" ") + " <span>" + last + "</span>";
+    }
+
+    function openPlanModal(planKey) {
+      const data = planData[planKey];
+      if (!data) return;
+
+      modalLevel.textContent = data.level;
+      modalTitle.innerHTML = titleWithGreenLastWord(data.title);
+      modalSubtitle.textContent = data.subtitle;
+      modalDescription.textContent = data.description;
+
+      modalFeatures.innerHTML = "";
+      data.features.forEach(feature => {
+        const li = document.createElement("li");
+        li.textContent = "→ " + feature;
+        modalFeatures.appendChild(li);
+      });
+
+      modalVideo.pause();
+      modalVideo.innerHTML = "";
+
+      const source = document.createElement("source");
+      source.src = data.video;
+      source.type = "video/mp4";
+      modalVideo.appendChild(source);
+
+      modalVideo.poster = data.poster;
+      modalVideo.load();
+
+      modalContract.href = "login-supabase-real.html?plan=" + encodeURIComponent(planKey);
+
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+    }
+
+    function closePlanModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      modalVideo.pause();
+    }
+
+    document.querySelectorAll(".plan-btn-link").forEach(button => {
+      button.addEventListener("click", () => {
+        openPlanModal(button.dataset.plan);
+      });
+    });
+
+    modalClose.addEventListener("click", closePlanModal);
+    modalCancel.addEventListener("click", closePlanModal);
+
+    modal.addEventListener("click", event => {
+      if (event.target === modal) {
+        closePlanModal();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && modal.classList.contains("open")) {
+        closePlanModal();
+      }
+    });
+  </script>
 
 </body>
 </html>
