@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0a">
+  <title>Política de Privacidad | Marian Training</title>
+  <meta name="description" content="Política de privacidad de Marian Training. Información sobre los datos personales, planes de entrenamiento y la integración con Garmin Connect.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090b0a;
+      --panel: #111512;
+      --text: #f2f5f2;
+      --muted: #a7b0a9;
+      --accent: #b7ff35;
+      --line: #29332b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at top, #172018 0, var(--bg) 48%);
+      color: var(--text);
+      font: 16px/1.7 Arial, Helvetica, sans-serif;
+    }
+    .wrap { width: min(900px, calc(100% - 36px)); margin: 0 auto; padding: 54px 0 70px; }
+    header { margin-bottom: 30px; }
+    .brand {
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 12px 0 8px; font-size: clamp(32px, 6vw, 48px); line-height: 1.1; }
+    .updated { color: var(--muted); font-size: 14px; }
+    main {
+      background: rgba(17, 21, 18, .94);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: clamp(22px, 5vw, 42px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+    h2 { margin: 30px 0 8px; color: var(--accent); font-size: 20px; }
+    h2:first-child { margin-top: 0; }
+    p, li { color: #d8dfd9; }
+    ul { padding-left: 22px; }
+    li { margin: 6px 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .note {
+      border-left: 3px solid var(--accent);
+      background: #182019;
+      padding: 14px 17px;
+      border-radius: 0 10px 10px 0;
+      color: #e5ebe6;
+      margin: 18px 0;
+    }
+    footer { color: var(--muted); text-align: center; font-size: 13px; padding-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">Marian Training</div>
+      <h1>Política de Privacidad</h1>
+      <div class="updated">Última actualización: 29 de noviembre de 2026</div>
+    </header>
+
+    <main>
+      <p>En Marian Training respetamos la privacidad de las personas que utilizan nuestra plataforma. Esta política explica qué información podemos tratar, con qué finalidad y qué opciones tienen los usuarios respecto de sus datos.</p>
+
+      <h2>1. Responsable y contacto</h2>
+      <p>Marian Training es un servicio de planificación y seguimiento de entrenamientos personalizados. Para consultas sobre esta política, acceso, corrección o eliminación de datos, podés escribirnos a <a href="mailto:contacto@marian-training.com.ar">contacto@marian-training.com.ar</a>.</p>
+
+      <h2>2. Qué información podemos recopilar</h2>
+      <p>Según las funciones que utilices, podemos tratar las siguientes categorías de información:</p>
+      <ul>
+        <li><strong>Datos de cuenta:</strong> información necesaria para crear y administrar tu cuenta, como dirección de correo electrónico e identificadores de usuario.</li>
+        <li><strong>Información de entrenamiento:</strong> planes, ejercicios, series, repeticiones, cargas, descansos, objetivos y registros de entrenamiento que se incorporen a la plataforma.</li>
+        <li><strong>Datos de Garmin Connect:</strong> si decidís vincular tu cuenta y autorizás la conexión, podremos recibir los datos de entrenamiento y actividad que habilites mediante los servicios de Garmin, por ejemplo actividades, métricas y detalles asociados a ellas.</li>
+        <li><strong>Comunicaciones:</strong> la información que incluyas cuando nos contactes para solicitar soporte o realizar una consulta.</li>
+      </ul>
+      <p>No solicitamos deliberadamente datos personales que no sean necesarios para prestar las funciones de Marian Training.</p>
+
+      <h2>3. Para qué utilizamos la información</h2>
+      <p>La información se utiliza para:</p>
+      <ul>
+        <li>Crear y administrar cuentas de usuario.</li>
+        <li>Preparar, asignar y mostrar planes de entrenamiento personalizados.</li>
+        <li>Registrar y consultar el progreso de entrenamiento.</li>
+        <li>Cuando la integración esté disponible y el usuario la autorice, conectar con Garmin Connect para transferir o consultar la información necesaria para las funciones de entrenamiento.</li>
+        <li>Responder consultas y mantener la seguridad y el funcionamiento del servicio.</li>
+      </ul>
+      <p>No vendemos los datos personales de los usuarios ni los utilizamos para publicidad dirigida.</p>
+
+      <h2>4. Garmin Connect y servicios de terceros</h2>
+      <p>La vinculación con Garmin Connect es opcional y requiere la autorización del usuario. Al conectar una cuenta, Garmin puede compartir con Marian Training la información contemplada en los permisos que se acepten durante el proceso de autorización.</p>
+      <p>Los datos obtenidos mediante Garmin se utilizarán únicamente para las funciones de Marian Training relacionadas con el entrenamiento y el seguimiento de actividad. El usuario puede revocar el acceso desde la configuración de su cuenta Garmin, sujeto a las opciones que Garmin ofrezca.</p>
+      <p>El uso de Garmin Connect también está sujeto a los términos y políticas de privacidad de Garmin.</p>
+
+      <h2>5. Dónde se aloja la información</h2>
+      <ul>
+        <li><strong>GitHub Pages:</strong> aloja los archivos estáticos y la interfaz pública del sitio web.</li>
+        <li><strong>Supabase:</strong> se utiliza para los servicios de base de datos y autenticación de la plataforma. La información de usuarios y, cuando corresponda, los datos relacionados con entrenamientos e integraciones se almacena allí.</li>
+      </ul>
+      <p>Estos proveedores procesan información para prestar sus servicios conforme a sus propias condiciones y políticas de privacidad.</p>
+
+      <h2>6. Acceso y comunicación de datos</h2>
+      <p>El acceso a la información se limita a lo necesario para operar Marian Training y prestar sus funciones. No comercializamos ni cedemos datos personales a terceros para sus propios fines publicitarios. Podremos comunicar información cuando sea necesario para prestar el servicio mediante los proveedores mencionados, cumplir una obligación legal o proteger la seguridad y los derechos de los usuarios.</p>
+
+      <h2>7. Seguridad y conservación</h2>
+      <p>Adoptamos medidas razonables para proteger la información contra accesos, alteraciones o divulgaciones no autorizadas. Ningún sistema de almacenamiento o transmisión de datos puede garantizar seguridad absoluta.</p>
+      <p>Conservamos la información durante el tiempo necesario para prestar el servicio y cumplir las finalidades descriptas, salvo que una obligación legal requiera conservarla por más tiempo. Cuando ya no sea necesaria, podremos eliminarla o desvincularla de la cuenta, según corresponda.</p>
+
+      <h2>8. Derechos de los usuarios</h2>
+      <p>De acuerdo con la normativa aplicable en Argentina, los usuarios pueden solicitar el acceso a sus datos personales y, cuando corresponda, su actualización, rectificación o supresión. Para ejercer estos derechos, escribí a <a href="mailto:contacto@marian-training.com.ar">contacto@marian-training.com.ar</a> indicando tu solicitud y la cuenta a la que se refiere.</p>
+      <p>La Agencia de Acceso a la Información Pública, en su carácter de órgano de control de la Ley 25.326, tiene la atribución de atender denuncias y reclamos relacionados con el incumplimiento de las normas sobre protección de datos personales.</p>
+
+      <h2>9. Privacidad de menores</h2>
+      <p>Marian Training no está dirigido a menores de edad. Si considerás que un menor nos proporcionó datos personales sin la autorización correspondiente, contactanos para que podamos revisar la situación.</p>
+
+      <h2>10. Cambios en esta política</h2>
+      <p>Podemos actualizar esta política para reflejar cambios en la plataforma, sus funciones o los requisitos legales. Publicaremos la versión vigente en esta misma página e indicaremos la fecha de su última actualización.</p>
+
+      <div class="note">
+        <strong>¿Tenés alguna consulta?</strong><br>
+        Escribinos a <a href="mailto:contacto@marian-training.com.ar">contacto@marian-training.com.ar</a>.
+      </div>
+    </main>
+
+    <footer>© 2026 Marian Training. Todos los derechos reservados.</footer>
+  </div>
+</body>
+</html>
